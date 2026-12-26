@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Failure Predictor | Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Machine Failure Predictor</h1>
+    <nav>
+      <a href="#data">Data</a>
+      <a href="#model">Model</a>
+      <a href="#tuning">Tuning</a>
+      <a href="#results">Results</a>
+      <a href="#predict">Predict</a>
+    </nav>
+  </header>
+
+  <main class="grid">
+    <section id="data" class="card">
+      <h2>Dataset (AI4I 2020)</h2>
+      <p>Synthetic predictive maintenance data. Inputs: type, air and process temperature,
+         speed, torque and tool wear, plus temperature difference and power.</p>
+    </section>
+
+    <section class="card">
+      <h2>Train, validation and test splits</h2>
+      <table id="splits"></table>
+    </section>
+
+    <section id="model" class="card">
+      <h2>Model</h2>
+      <p id="shapes"></p>
+      <p>ReLU and dropout between layers. Loss: weighted <code>BCEWithLogitsLoss</code>.</p>
+    </section>
+
+    <section id="tuning" class="card wide">
+      <h2>Hyperparameters</h2>
+      <table id="params"></table>
+    </section>
+
+    <section id="results" class="card">
+      <h2>Test scores</h2>
+      <table id="scores"></table>
+    </section>
+
+    <section class="card">
+      <h2>Test confusion matrix</h2>
+      <table id="confusion"></table>
+    </section>
+
+    <section class="card">
+      <h2>Loss curves</h2>
+      <svg id="loss" viewBox="0 0 400 220" role="img" aria-label="Training and validation loss"></svg>
+      <p id="loss-note"></p>
+    </section>
+
+    <section class="card wide">
+      <h2>Top 10 Optuna runs</h2>
+      <div class="scroll"><table id="runs"></table></div>
+    </section>
+
+    <section id="predict" class="card wide">
+      <h2>Try a prediction</h2>
+      <form id="predict-form">
+        <label>Type <select name="type"><option>L</option><option>M</option><option>H</option></select></label>
+        <label>Air temperature (K) <input type="number" step="0.1" name="air" value="302" required></label>
+        <label>Process temperature (K) <input type="number" step="0.1" name="process" value="310" required></label>
+        <label>Speed (rpm) <input type="number" name="speed" value="1350" required></label>
+        <label>Torque (Nm) <input type="number" step="0.1" name="torque" value="60" required></label>
+        <label>Tool wear (min) <input type="number" name="wear" value="210" required></label>
+        <button class="button" type="submit">Predict</button>
+      </form>
+      <p id="prediction" aria-live="polite"></p>
+    </section>
+  </main>
+  <script src="results.js"></script>
+  <script src="model.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
