@@ -44,7 +44,6 @@ def plot_loss(history, path):
     plt.savefig(path, dpi=130)
     plt.close()
 
-
 def plot_confusion(matrix, path):
     plt.figure(figsize=(4, 4))
     plt.imshow(matrix, cmap="Blues")
