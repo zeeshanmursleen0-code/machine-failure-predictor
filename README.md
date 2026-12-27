@@ -1,6 +1,15 @@
 # Machine Failure Predictor
 
 PySquad, Project 3: PyTorch + MLflow.
+---
+
+## 👨‍💻 Made by PySquad.
+
+- Mian Abdullah Tariq
+- Zeeshan Mursleen
+- Muhammad Dayan
+
+*BS Artificial Intelligence — Group Project 3*
 
 Estimates whether a machine's sensor readings indicate a failure.
 
