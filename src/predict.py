@@ -12,7 +12,6 @@ from src import config
 from src.data_prep import add_features, transform
 from src.train import predict_proba
 
-
 def main():
     mlflow.set_tracking_uri(config.TRACKING_URI)
     model = mlflow.pytorch.load_model((config.ARTIFACT_DIR / "model_uri.txt").read_text())
