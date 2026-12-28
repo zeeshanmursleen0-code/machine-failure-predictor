@@ -17,3 +17,4 @@ class MachineDataset(Dataset):
 
 def make_loader(x, y, batch_size, shuffle=False):
     return DataLoader(MachineDataset(x, y), batch_size=batch_size, shuffle=shuffle)
+
